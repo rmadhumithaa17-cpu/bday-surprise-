@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+
+<style>
+body{
+margin:0;
+text-align:center;
+font-family:Arial;
+background:linear-gradient(#ffd6e8,#ffffff);
+overflow-x:hidden;
+}
+
+.section{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+img{
+width:250px;
+border-radius:20px;
+margin:10px;
+}
+
+/* Burst hearts */
+.burst{
+position:fixed;
+font-size:18px;
+animation:explode 1s ease-out forwards;
+pointer-events:none;
+}
+
+@keyframes explode{
+0%{transform:scale(1);opacity:1;}
+100%{transform:translate(var(--x), var(--y)) scale(1.5);opacity:0;}
+}
+
+/* Text Animation */
+.animate-text{
+opacity:0;
+transform:translateY(30px);
+transition:all 1s ease;
+}
+
+.animate-text.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* Glow effect for final text */
+.glow{
+animation:glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 5px #ff99cc;}
+to{text-shadow:0 0 20px #ff4da6;}
+}
+</style>
+</head>
+
+<body>
+
+<audio controls loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="section">
+<h1 class="animate-text">🎧 Airpods podu</h1>
+<p class="animate-text">Scroll pannu da 🤍</p>
+</div>
+
+<div class="section">
+<p class="animate-text">
+🎂 Happyy birthday da 💓<br><br>
+Life-la pala ups and downs vanthalum, neethan en steady support🥺🤍<br><br>
+Ennoda siripukum happiness-kum kaaranamae neethaan👑🫂<br><br>
+I Love you so muchh da🧿😘
+</p>
+</div>
+
+<div class="section">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+</div>
+
+<div class="section">
+<h1 class="animate-text glow">I’m lucky to have you 🌎🤍</h1>
+</div>
+
+<script>
+
+// Click heart burst effect
+document.addEventListener("click", function(e){
+for(let i=0;i<8;i++){
+const burst=document.createElement("div");
+burst.classList.add("burst");
+burst.innerHTML="🤍";
+
+let x=(Math.random()*200-100)+"px";
+let y=(Math.random()*200-100)+"px";
+
+burst.style.setProperty("--x", x);
+burst.style.setProperty("--y", y);
+burst.style.left=e.clientX+"px";
+burst.style.top=e.clientY+"px";
+
+document.body.appendChild(burst);
+
+setTimeout(()=>{burst.remove();},1000);
+}
+});
+
+// Scroll text animation
+const observer = new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+});
+
+document.querySelectorAll(".animate-text").forEach(el=>{
+observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
